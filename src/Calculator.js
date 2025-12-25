@@ -169,40 +169,28 @@ export default function App() {
             </div>
 
             {paymentMethod === "Card" && (
-              <div className="card-grid">
-                <div className="field">
-                  <label>Card number</label>
-                  <input
-                    placeholder="4242 4242 4242 4242"
-                    value={cardNumber}
-                    onChange={(e) => setCardNumber(e.target.value)}
-                  />
-                </div>
-                <div className="field">
-                  <label>Expiry</label>
-                  <input
-                    placeholder="MM/YY"
-                    value={cardExpiry}
-                    onChange={(e) => setCardExpiry(e.target.value)}
-                  />
-                </div>
-                <div className="field">
-                  <label>CVC</label>
-                  <input
-                    placeholder="123"
-                    value={cardCvc}
-                    onChange={(e) => setCardCvc(e.target.value)}
-                  />
-                </div>
-              </div>
-            )}
+  <div className="saved-card">
+    <div className="card-visual">
+      <div className="card-chip" />
+      <div className="card-number">•••• 4242</div>
+      <div className="card-footer">
+        <span>VISA</span>
+        <span>Exp {cardExpiry}</span>
+      </div>
+    </div>
+
+    <button className="primary" onClick={startPayment}>
+      Use saved card & Pay
+    </button>
+  </div>
+)}
 
             {(paymentMethod === "bKash" || paymentMethod === "Nagad" || paymentMethod === "Mobile Banking") && (
               <div className="mobile-note">
                 Enter your mobile wallet reference or ID (any value is accepted for demo).
                 <div className="field">
                   <label>Reference</label>
-                  <input placeholder="e.g., TXN-123456" />
+                  <input placeholder="e.g., 01400019228" />
                 </div>
               </div>
             )}
